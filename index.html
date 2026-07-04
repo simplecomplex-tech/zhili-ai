@@ -158,29 +158,6 @@
   .welcome-msg h3 { color: #333; font-size: 18px; margin-bottom: 8px; }
   .welcome-msg p { font-size: 14px; line-height: 1.6; color: #888; }
 
-  /* ========== 快捷问题 ========== */
-  .quick-questions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 0 20px 16px;
-    background: #f8f9fc;
-  }
-  .quick-questions button {
-    padding: 8px 14px;
-    border: 1px solid #ddd;
-    border-radius: 20px;
-    background: #fff;
-    color: #666;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .quick-questions button:hover {
-    border-color: #667eea;
-    color: #667eea;
-    background: #f5f5ff;
-  }
 </style>
 </head>
 <body>
@@ -204,13 +181,6 @@
     </div>
   </div>
 
-  <!-- 快捷问题 -->
-  <div class="quick-questions" id="quickQuestions">
-    <button onclick="quickSend('你好，请介绍一下你自己')">👋 自我介绍</button>
-    <button onclick="quickSend('你能帮我做什么')">💡 功能咨询</button>
-    <button onclick="quickSend('你好')">🤝 打个招呼</button>
-  </div>
-
   <!-- 输入区 -->
   <div class="chat-input-area">
     <input type="text" id="chatInput" placeholder="请输入您的问题..." onkeydown="if(event.key==='Enter') sendMessage()">
@@ -231,7 +201,6 @@ const API_BASE = "https://clouddev-x-d0gg80uabc252b590.service.tcloudbase.com/ad
 let sessionId = generateUUID();
 let visitorId = `web_visitor_${Date.now()}`;
 let isSending = false;
-let welcomeRemoved = false;
 
 // ============================================================
 // 工具
@@ -274,10 +243,6 @@ async function sendMessage() {
   // 移除欢迎语
   const welcome = document.querySelector(".welcome-msg");
   if (welcome) welcome.remove();
-
-  // 隐藏快捷问题
-  const quick = $("quickQuestions");
-  if (quick) quick.style.display = "none";
 
   // 添加用户消息
   appendMessage("user", text);
